@@ -36,7 +36,7 @@ window.INVITE = {
   ],
   thanks: ["Cảm ơn bạn đã đồng hành cùng mình suốt bốn năm, từ trang vở trắng đầu tiên tới tấm bằng hôm nay.","Mong được gặp bạn trong ngày trọng đại này."],
   //link deloyments, tạo mới thi dán vào
-  rsvp: { deadline: "10/01", endpoint: "https://script.google.com/macros/s/AKfycbwc8MCATbx2PxkZf0a9J-6LUEwLu5X7GtPaDwxa6pZLr76yxAHx0LGN_Ee7pGHKXon1aA/exec" },
+  rsvp: { deadline: "10/01", endpoint: "https://script.google.com/macros/s/AKfycbxgAzHH7c80I357TsSjVqMdzblZk-Y7XTgVJ6BycTIDRJlAvk0_ybVJUTYh5vNqoGfP7g/exec" },
     
   //Bãi giữ xe
   parking: [

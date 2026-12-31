@@ -1,0 +1,52 @@
+:root{
+  --bg:#f2ebe1; --card:#faf8f3; --gold:#c9b38a; --gold-d:#9c8456;
+  --wine:#7a2432; --ink:#1f1b18; --muted:#6b5f55; --label:#5c4a2e;
+  --disp:"Cormorant Garamond",Georgia,serif;
+  --body:"EB Garamond",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font:400 1.1rem/1.7 var(--body);color:var(--ink);padding-bottom:7rem;
+  background:repeating-linear-gradient(90deg,rgba(156,132,86,.06) 0 1px,transparent 1px 6px),var(--bg);
+}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+
+/* nhãn chữ hoa giãn chữ */
+.cap{font:600 .78rem/1.5 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--label)}
+.cap--b{color:var(--ink);font-size:.85rem}.cap--s{font-size:.72rem;color:var(--muted)}
+.center{text-align:center}
+
+/* tiêu đề mục: chữ giữa, hai đường vàng hai bên */
+.sec-title{display:flex;align-items:center;gap:1.2rem;margin-bottom:1rem;font:600 .78rem var(--body);letter-spacing:.25em;text-transform:uppercase;color:var(--label)}
+.sec-title::before,.sec-title::after{content:"";flex:1;height:1px;background:var(--gold)}
+
+/* đường đôi + hình thoi */
+.dbl{position:relative;height:5px;border-block:1px solid var(--gold)}
+.dbl::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;background:var(--bg);border:1px solid var(--gold-d);transform:translate(-50%,-50%) rotate(45deg)}
+.dbl--s{width:70%;margin:.8rem auto 1.2rem}.dbl--s::after{background:var(--card)}
+.top{width:min(640px,100% - 32px);margin:0 auto;padding:3.2rem 0 1.6rem;text-align:center}
+.top .cap{margin-bottom:.9rem;font-size:.85rem}
+
+/* thẻ viền vàng kép */
+.card{position:relative;background:var(--card);border:1px solid var(--gold);padding:clamp(1.4rem,5vw,2.2rem);box-shadow:0 22px 30px -20px rgba(90,60,30,.4)}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);opacity:.7;pointer-events:none}
+.card__t{font:500 1.9rem/1.2 var(--disp);text-align:center}
+.sub{text-align:center;color:var(--muted);font-style:italic}
+
+/* dấu ấn tròn */
+.seal{position:relative;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;font:500 1.35rem var(--disp);color:var(--label);
+  background:#f3eee4;box-shadow:0 3px 9px rgba(90,60,30,.25),inset 0 0 0 5px #f3eee4,inset 0 0 0 6px var(--gold)}
+.seal::before{content:"";position:absolute;inset:11px;border:1px dashed var(--gold);border-radius:50%}
+.seal--sm{width:44px;height:44px}.seal--sm::before{inset:7px}
+
+.btn{display:block;width:100%;padding:.85rem 1rem;border:1px solid var(--wine);border-radius:999px;background:var(--wine);color:#fff;cursor:pointer;
+  font:600 .82rem var(--body);letter-spacing:.24em;text-transform:uppercase;text-align:center;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:#5d1a26}
+.btn--line{background:transparent;color:var(--wine);margin:1rem auto 0;width:fit-content;padding-inline:2rem}.btn--line:hover{background:var(--wine);color:#fff}
+
+/* hiện dần khi cuộn tới */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.reveal{opacity:1;transform:none}}

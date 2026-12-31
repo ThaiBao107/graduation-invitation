@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script>
+  if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+    const q = new URLSearchParams(location.search);
+    q.delete("auto");                 // giữ lại ?to=Tên
+    location.replace("index.html" + (q.toString() ? "?" + q : ""));
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp mời lễ tốt nghiệp</title>
+<meta name="description" content="Bốn năm đèn sách khép lại trong một cuộn bằng — mình muốn mở nó cùng bạn.">
+<meta name="theme-color" content="#7a2432">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+<header class="top">
+  <p class="cap" data-bind="cover"></p>
+  <div class="dbl"></div>
+</header>
+
+<main class="page">
+  <article class="card hero reveal">
+    <figure class="photo"><img id="mainPhoto" alt="Ảnh tân cử nhân"><span class="seal seal--sm"></span></figure>
+    <p class="cap" data-bind="ceremony"></p>
+    <h1 class="name" data-bind="name"></h1>
+    <p class="tag" data-bind="tagline"></p>
+    <dl class="kv-list" id="info"></dl>
+    <footer class="hero__foot">
+      <span class="seal" data-bind="initials"></span>
+      <p><small class="cap">Tân cử nhân</small><br><span class="sig" data-bind="fullName"></span></p>
+    </footer>
+  </article>
+
+  <section class="when reveal"><p class="cap">Vào lúc</p><p class="when__t" id="whenText"></p></section>
+  <section class="guest reveal"><p class="cap">Thân mời</p><p class="guest__n" id="guestName"></p><p class="note" id="guestNote"></p></section>
+
+  <section class="reveal"><h2 class="sec-title">Lời ngỏ</h2><div class="card letter" id="letter"></div></section>
+
+  <section class="reveal"><h2 class="sec-title">Khoảnh khắc</h2>
+    <div class="gallery" id="gallery"></div>
+    <p class="hintline">Chạm vào ảnh để xem lớn</p>
+  </section>
+
+  <section class="reveal"><h2 class="sec-title">Đôi lời</h2>
+    <blockquote class="quote" id="quote"></blockquote>
+  </section>
+
+  <section class="reveal"><h2 class="sec-title">Buổi lễ</h2>
+    <div class="card event">
+      <p class="invite">Trân trọng kính mời bạn tới dự</p>
+      <h3 class="event__t" data-bind="ceremonyUpper"></h3>
+      <hr>
+      <p class="day" id="evDay"></p>
+      <p class="cap cap--b" id="evMonth"></p>
+      <p class="invite" id="evWeek"></p>
+      <hr>
+      <p class="cap">Vào lúc</p><p class="time" id="evTime"></p>
+      <p class="cap">Tại</p><p class="venue" data-bind="event.venue"></p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="cap center">Đếm ngược tới buổi lễ</p>
+    <div class="count" id="count"></div>
+    <div class="card cal" id="cal"></div>
+  </section>
+
+  <section class="reveal"><h2 class="sec-title">Chương trình</h2>
+    <div class="card program"><h3 class="card__t">Chương trình buổi lễ</h3><p class="sub" id="progSub"></p><ol id="program"></ol></div>
+  </section>
+
+  <section class="reveal"><h2 class="sec-title">Đường đến</h2>
+    <div class="card map">
+      <h3 class="card__t" data-bind="event.venue"></h3>
+      <p class="sub" data-bind="event.address"></p>
+      <iframe id="mapFrame" title="Bản đồ" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="btn btn--line" id="dirBtn" target="_blank" rel="noopener">Chỉ đường</a>
+    </div>
+  </section>
+
+  <section class="reveal"><h2 class="sec-title">Phúc đáp</h2>
+    <form class="card form" id="rsvp">
+      <h3 class="card__t">Xin vui lòng phúc đáp</h3>
+      <p class="sub" id="rsvpNote"></p>
+      <div class="choices" role="group" aria-label="Bạn có tham dự không">
+        <button type="button" aria-pressed="true">Có mặt</button>
+        <button type="button" aria-pressed="false">Vắng mặt</button>
+        <button type="button" aria-pressed="false">Chưa chắc</button>
+      </div>
+      <label>Tên của bạn<input name="name" required maxlength="60" autocomplete="name"></label>
+      <label>Email của bạn<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <button class="btn" type="submit">Gửi phúc đáp</button>
+      <p class="ok" role="status" hidden></p>
+    </form>
+  </section>
+
+  <!-- <section class="reveal"><h2 class="sec-title">Lưu bút</h2>
+    <form class="card form" id="book">
+      <h3 class="card__t">Đôi dòng lưu bút</h3>
+      <ul class="entries" id="entries"></ul>
+      <label>Tên của bạn<input name="name" required maxlength="60"></label>
+      <button class="btn" type="submit">Gửi lưu bút</button>
+    </form>
+  </section> -->
+
+
+  <!-- Chỗ giữ xe -->
+
+<section class="reveal"><h2 class="sec-title">Chỗ giữ xe</h2>
+  <details class="park">
+    <summary class="btn btn--line"></summary>
+    <div id="parking"></div>
+  </details>
+</section>
+
+
+
+  <section class="reveal"><h2 class="sec-title">Giải đáp</h2>
+    <div class="card faq"><h3 class="card__t">Giải đáp thắc mắc</h3><div id="faq"></div></div>
+  </section>
+
+  <section class="reveal"><h2 class="sec-title">Lời cảm ơn</h2>
+    <div class="card thanks">
+      <h3 class="thanks__t">Cảm ơn bạn</h3>
+      <div class="dbl dbl--s"></div>
+      <div id="thanks"></div>
+      <p class="invite">Trân trọng,</p>
+      <p class="sig sig--wine" data-bind="name"></p>
+      <p class="cap cap--s" id="thanksMeta"></p>
+    </div>
+    <div class="end"><span class="mini-scroll"></span><p class="cap">Hẹn gặp bạn ở buổi lễ</p></div>
+  </section>
+</main>
+
+<button class="fab" id="music" type="button" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền"><span class="mini-scroll"></span><i></i></button>
+<dialog id="lb"><button class="lb__x" aria-label="Đóng">×</button><button class="lb__n lb__n--p" aria-label="Ảnh trước">‹</button><img alt=""><button class="lb__n" aria-label="Ảnh sau">›</button></dialog>
+
+<script src="js/config.js"></script>
+<script src="js/music.js"></script>
+<script src="js/render.js"></script>
+<script src="js/features.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp mời tốt nghiệp · Mở cuộn bằng</title>
+<meta name="description" content="Bốn năm đèn sách khép lại trong một cuộn bằng — mình muốn mở nó cùng bạn.">
+<meta name="theme-color" content="#7a2432">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/cover.css">
+</head>
+<body>
+<main class="cover">
+  <p class="cap cap--b" data-bind="school"></p>
+  <div class="dbl"></div>
+  <p class="cap cap--b" data-bind="cover"></p>
+
+  <div class="stack">
+    <article class="card top-card">
+      <p class="invite">Trân trọng kính mời</p>
+      <figure class="photo"><img id="mainPhoto" alt="Ảnh tân cử nhân"><span class="seal seal--sm"></span></figure>
+      <h2 class="name" data-bind="name"></h2>
+      <p class="meta" data-bind="classLine"></p>
+    </article>
+    <div class="roll3" id="roll"><span class="ribbon3"></span></div>
+    <section class="card hang">
+      <p class="cap">Thân mời</p><p class="guest__n" id="guestName"></p><p class="note" id="guestNote"></p>
+    </section>
+  </div>
+
+  <h1 class="cover__t" data-bind="ceremony"></h1>
+  <p class="when__t" id="whenText"></p>
+  <p class="note" data-bind="event.venue"></p>
+  <button class="btn btn--line" id="open" type="button">Mở cuộn bằng</button>
+  <p class="hintline">Chạm để tháo ruy băng</p>
+</main>
+<script src="js/config.js"></script>
+<script src="js/music.js"></script>
+<script src="js/cover.js"></script>
+</body>
+</html>
